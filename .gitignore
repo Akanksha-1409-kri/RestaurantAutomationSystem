@@ -1,5 +1,53 @@
-target/
-.idea/
-.vscode/
-*.iml
+# === Secrets & Local Environment (Keep hidden from public GitHub) ===
 .env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-local.yml
+**/application-local.yaml
+**/application-secret.*
+**/application-prod.*
+*-secrets.*
+credentials.json
+secrets.json
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.truststore
+
+# === Build Output (Maven / Java) ===
+target/
+out/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+logs/
+hs_err_pid*
+replay_pid*
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+
+# === IDE & Editor Settings ===
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+.sts4-cache/
+
+# === OS & Local Tooling ===
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+.github/modernize/
