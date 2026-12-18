@@ -2,7 +2,7 @@
 
 A full-stack academic project based on Case Study 7, built with:
 - **Frontend:** HTML, CSS, JavaScript
-- **Backend:** Java 17, Spring Boot, REST API, JDBC
+- **Backend:** Java 25, Spring Boot, REST API, JDBC
 - **Database:** MySQL 8+
 
 ## Features
@@ -17,7 +17,7 @@ A full-stack academic project based on Case Study 7, built with:
 9. Responsive dashboard and management screens.
 
 ## Requirements
-- JDK 17 or later
+- JDK 25 or later
 - Maven 3.8+
 - MySQL Server 8+
 
