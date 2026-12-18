@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAS | Restaurant Automation System</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-mark">R</div><div><b>RAS</b><small>Restaurant Suite</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+  <button class="nav" data-page="orders">▤ <span>Orders & Billing</span></button>
+  <button class="nav" data-page="menu">☷ <span>Menu Management</span></button>
+  <button class="nav" data-page="inventory">▥ <span>Inventory</span></button>
+  <button class="nav" data-page="purchases">⇄ <span>Purchase & Invoices</span></button>
+  <button class="nav" data-page="reports">▧ <span>Sales & Reports</span></button>
+  <div class="sidebar-bottom"><div class="owner-avatar">O</div><div><b>Restaurant Owner</b><small>Administrator</small></div></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div><div class="eyebrow">RESTAURANT MANAGEMENT</div><h1 id="pageTitle">Dashboard</h1></div><div class="top-right"><span class="live-dot"></span> System connected <span class="date" id="today"></span></div></header>
+  <div id="toast" class="toast"></div>
+  <section class="page active" id="page-dashboard">
+   <div class="welcome"><div><div class="eyebrow light">OVERVIEW</div><h2>Good day! Here's your restaurant at a glance.</h2><p>Track sales, orders and ingredient availability from one place.</p></div><div class="welcome-icon">✦</div></div>
+   <div class="stats">
+    <article class="stat-card"><div class="stat-top"><span>Today's sales</span><span class="stat-icon orange">₹</span></div><strong id="dashSales">₹0.00</strong><small>Revenue recorded today</small></article>
+    <article class="stat-card"><div class="stat-top"><span>Today's orders</span><span class="stat-icon purple">▤</span></div><strong id="dashOrders">0</strong><small>Orders processed today</small></article>
+    <article class="stat-card"><div class="stat-top"><span>Low stock items</span><span class="stat-icon red">!</span></div><strong id="dashLow">0</strong><small>Need replenishment</small></article>
+    <article class="stat-card"><div class="stat-top"><span>Today's expenses</span><span class="stat-icon green">↘</span></div><strong id="dashExpenses">₹0.00</strong><small>Expenses recorded today</small></article>
+   </div>
+   <div class="two-col">
+    <article class="panel"><div class="panel-head"><div><h3>Low stock alerts</h3><p>Ingredients below their reorder threshold</p></div><button class="text-btn" onclick="showPage('inventory')">View inventory →</button></div><div id="lowStockList" class="empty">Loading inventory…</div></article>
+    <article class="panel quick-panel"><div class="panel-head"><div><h3>Quick actions</h3><p>Common restaurant activities</p></div></div><div class="quick-grid"><button onclick="showPage('orders')"><span>＋</span><b>Create order</b><small>Generate a customer bill</small></button><button onclick="showPage('menu')"><span>☷</span><b>Add menu item</b><small>Manage food and prices</small></button><button onclick="showPage('inventory')"><span>▥</span><b>Update stock</b><small>Manage ingredients</small></button><button onclick="showPage('reports')"><span>▧</span><b>View reports</b><small>Monthly performance</small></button></div></article>
+   </div>
+   <article class="panel"><div class="panel-head"><div><h3>Recent orders</h3><p>Latest customer transactions</p></div><button class="text-btn" onclick="showPage('orders')">All orders →</button></div><div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="recentOrders"></tbody></table></div></article>
+  </section>
+  <section class="page" id="page-orders">
+   <div class="section-intro"><div><h2>Orders & Billing</h2><p>Create customer orders. Ingredient stock is deducted automatically after confirmation.</p></div></div>
+   <div class="two-col order-layout">
+    <article class="panel"><div class="panel-head"><div><h3>Create new order</h3><p>Select menu items and quantities</p></div></div>
+     <label>Customer name</label><input id="customerName" placeholder="Enter customer name">
+     <div class="menu-picker" id="orderMenu"></div>
+     <div class="order-total"><span>Estimated total</span><b id="orderTotal">₹0.00</b></div>
+     <button class="primary full" id="placeOrder">Confirm order & generate bill</button>
+    </article>
+    <article class="panel"><div class="panel-head"><div><h3>Latest bill</h3><p>Bill generated after successful order</p></div></div><div id="latestBill" class="bill-placeholder">Your generated bill will appear here.</div></article>
+   </div>
+   <article class="panel"><div class="panel-head"><div><h3>Order history</h3><p>Recent restaurant orders</p></div><button class="text-btn" onclick="loadOrders()">↻ Refresh</button></div><div class="table-wrap"><table><thead><tr><th>ORDER ID</th><th>CUSTOMER</th><th>DATE</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="ordersTable"></tbody></table></div></article>
+  </section>
+  <section class="page" id="page-menu">
+   <div class="section-intro"><div><h2>Menu management</h2><p>Maintain the computerized menu and selling prices.</p></div></div>
+   <article class="panel"><div class="panel-head"><div><h3>Add menu item</h3><p>New food item details</p></div></div><form id="menuForm" class="form-row"><div><label>Item name</label><input name="name" required placeholder="e.g. Cheese Sandwich"></div><div><label>Description</label><input name="description" placeholder="Short description"></div><div><label>Price (₹)</label><input name="price" type="number" min="1" step=".01" required placeholder="0.00"></div><button class="primary">Add item</button></form></article>
+   <article class="panel"><div class="panel-head"><div><h3>Current menu</h3><p>Menu items available for ordering</p></div><button class="text-btn" onclick="loadMenu()">↻ Refresh</button></div><div class="table-wrap"><table><thead><tr><th>ITEM</th><th>DESCRIPTION</th><th>PRICE</th><th>STATUS</th></tr></thead><tbody id="menuTable"></tbody></table></div></article>
+   <article class="panel"><div class="panel-head"><div><h3>Recipe setup</h3><p>Define the ingredient quantity needed for one serving. Required for automatic stock deduction.</p></div></div><form id="recipeForm" class="form-row"><div><label>Menu item</label><select name="menuItemId" id="recipeMenu" required></select></div><div><label>Ingredient</label><select name="ingredientId" id="recipeIngredient" required></select></div><div><label>Quantity required</label><input name="quantityRequired" type="number" min=".001" step=".001" required></div><button class="primary">Save recipe</button></form></article>
+  </section>
+  <section class="page" id="page-inventory">
+   <div class="section-intro"><div><h2>Inventory management</h2><p>Monitor ingredient stock and reorder thresholds.</p></div></div>
+   <article class="panel"><div class="panel-head"><div><h3>Add ingredient</h3><p>Create an ingredient record</p></div></div><form id="ingredientForm" class="form-row"><div><label>Ingredient name</label><input name="name" required placeholder="e.g. Cheese"></div><div><label>Unit</label><input name="unit" required placeholder="gram / piece / ml"></div><div><label>Current stock</label><input name="stock" type="number" min="0" step=".001" required></div><div><label>Reorder threshold</label><input name="thresholdQty" type="number" min="0" step=".001" required></div><div><label>Unit cost (₹)</label><input name="unitCost" type="number" min="0" step=".01" required></div><button class="primary">Add ingredient</button></form></article>
+   <article class="panel"><div class="panel-head"><div><h3>Ingredient stock</h3><p>Current available quantity</p></div><button class="text-btn" onclick="loadInventory()">↻ Refresh</button></div><div class="table-wrap"><table><thead><tr><th>INGREDIENT</th><th>STOCK</th><th>UNIT</th><th>THRESHOLD</th><th>UNIT COST</th><th>STATUS</th></tr></thead><tbody id="inventoryTable"></tbody></table></div></article>
+  </section>
+  <section class="page" id="page-purchases">
+   <div class="section-intro"><div><h2>Purchase orders & invoices</h2><p>Review automatic reorder requests and record received supplier goods.</p></div></div>
+   <article class="panel"><div class="panel-head"><div><h3>Purchase orders</h3><p>Generated when stock falls below threshold</p></div><button class="text-btn" onclick="loadPurchases()">↻ Refresh</button></div><div class="table-wrap"><table><thead><tr><th>PO NUMBER</th><th>INGREDIENT</th><th>QUANTITY</th><th>UNIT</th><th>CREATED</th><th>STATUS</th></tr></thead><tbody id="purchaseTable"></tbody></table></div></article>
+   <article class="panel"><div class="panel-head"><div><h3>Record supplier invoice / goods arrival</h3><p>Recording an invoice automatically adds received quantity to inventory.</p></div></div><form id="invoiceForm" class="form-row"><div><label>Purchase order</label><select name="purchaseOrderId" id="invoicePO" required></select></div><div><label>Invoice number</label><input name="invoiceNumber" required placeholder="INV-1001"></div><div><label>Received quantity</label><input name="receivedQuantity" type="number" min=".001" step=".001" required></div><div><label>Unit price (₹)</label><input name="unitPrice" type="number" min="0" step=".01" required></div><button class="primary">Record invoice</button></form></article>
+   <article class="panel"><div class="panel-head"><div><h3>Supplier invoices</h3><p>Recorded goods receipts</p></div></div><div class="table-wrap"><table><thead><tr><th>INVOICE ID</th><th>INVOICE</th><th>INGREDIENT</th><th>QTY RECEIVED</th><th>UNIT PRICE</th><th>AMOUNT</th><th>DATE</th></tr></thead><tbody id="invoiceTable"></tbody></table></div></article>
+   <article class="panel"><div class="panel-head"><div><h3>Supplier cheque payment</h3><p>Cheque is issued only when the available cash balance is sufficient.</p></div><b id="cashBalance" class="cash-balance">Available cash: ₹0.00</b></div><form id="supplierPaymentForm" class="form-row"><div><label>Supplier invoice</label><select name="invoiceId" id="paymentInvoice" required></select></div><div><label>Cheque number</label><input name="chequeNumber" required placeholder="CHQ-1001"></div><button class="primary">Issue cheque</button></form><div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>CHEQUE</th><th>INVOICE</th><th>AMOUNT</th><th>STATUS</th><th>DATE</th></tr></thead><tbody id="paymentsTable"></tbody></table></div></article>
+  </section>
+  <section class="page" id="page-reports">
+   <div class="section-intro"><div><h2>Sales & expense reports</h2><p>Review monthly sales, expenses and net balance.</p></div></div>
+   <article class="panel"><div class="report-filter"><div><h3>Monthly summary</h3><p>Choose a month to view performance</p></div><input id="reportMonth" type="month"><button class="primary" id="runReport">Generate report</button></div>
+    <div class="stats report-stats"><article class="stat-card"><span>Monthly sales</span><strong id="repSales">₹0.00</strong></article><article class="stat-card"><span>Monthly expenses</span><strong id="repExpenses">₹0.00</strong></article><article class="stat-card"><span>Orders completed</span><strong id="repOrders">0</strong></article><article class="stat-card"><span>Net balance</span><strong id="repNet">₹0.00</strong></article></div>
+   </article>
+   <article class="panel"><div class="panel-head"><div><h3>Record an expense</h3><p>Add rent, utilities or other restaurant expenses.</p></div></div><form id="expenseForm" class="form-row"><div><label>Description</label><input name="description" required placeholder="e.g. Electricity bill"></div><div><label>Amount (₹)</label><input name="amount" type="number" min=".01" step=".01" required></div><div><label>Date</label><input name="expenseDate" type="date"></div><button class="primary">Save expense</button></form></article>
+  </section>
+  <footer>RAS · Restaurant Automation System <span>Academic project prototype · Java + Spring Boot + MySQL</span></footer>
+ </main>
+</div>
+<script src="app.js"></script>
+</body></html>
